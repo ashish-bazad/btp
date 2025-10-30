@@ -1,0 +1,11 @@
+PeerOrgs:
+  - Name: OrdererOrg
+    Domain: orderer.example.com
+    Specs:
+      - Hostname: orderer0.orderergroup
+      - Hostname: orderer1.orderergroup
+      - Hostname: orderer2.orderergroup
+    Template:
+      Count: 0
+    Users:
+      Count: 1

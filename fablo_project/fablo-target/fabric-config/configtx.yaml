@@ -1,0 +1,282 @@
+################################################################################
+#   SECTION: Capabilities
+################################################################################
+Capabilities:
+    Channel: &ChannelCapabilities
+        V2_0: true
+    Orderer: &OrdererCapabilities
+        V2_0: true
+    Application: &ApplicationCapabilities
+        V2_5: true
+
+################################################################################
+#   CHANNEL Defaults
+################################################################################
+Channel: &ChannelDefaults
+    Policies:
+        Readers:
+            Type: ImplicitMeta
+            Rule: "ANY Readers"
+        Writers:
+            Type: ImplicitMeta
+            Rule: "ANY Writers"
+        Admins:
+            Type: ImplicitMeta
+            Rule: "MAJORITY Admins"
+    Capabilities:
+        <<: *ChannelCapabilities
+
+################################################################################
+#   Section: Organizations
+################################################################################
+Organizations:
+    - &OrdererOrg
+      Name: OrdererOrgMSP
+      ID: OrdererOrgMSP
+      MSPDir: crypto-config/peerOrganizations/orderer.example.com/msp
+
+      Policies:
+          Readers:
+              Type: Signature
+              Rule: "OR('OrdererOrgMSP.member')"
+          Writers:
+              Type: Signature
+              Rule: "OR('OrdererOrgMSP.member')"
+          Admins:
+              Type: Signature
+              Rule: "OR('OrdererOrgMSP.admin')"
+          Endorsement:
+              Type: Signature
+              Rule: "OR('OrdererOrgMSP.member')"
+
+      AnchorPeers:
+
+    - &nrc
+      Name: nrcMSP
+      ID: nrcMSP
+      MSPDir: crypto-config/peerOrganizations/nrc.example.com/msp
+
+      Policies:
+          Readers:
+              Type: Signature
+              Rule: "OR('nrcMSP.member')"
+          Writers:
+              Type: Signature
+              Rule: "OR('nrcMSP.member')"
+          Admins:
+              Type: Signature
+              Rule: "OR('nrcMSP.admin')"
+          Endorsement:
+              Type: Signature
+              Rule: "OR('nrcMSP.member')"
+
+      AnchorPeers:
+          - Host: peer0.nrc.example.com
+            Port: 7041
+
+          - Host: peer1.nrc.example.com
+            Port: 7042
+
+    - &anganwadi
+      Name: anganwadiMSP
+      ID: anganwadiMSP
+      MSPDir: crypto-config/peerOrganizations/anganwadi.example.com/msp
+
+      Policies:
+          Readers:
+              Type: Signature
+              Rule: "OR('anganwadiMSP.member')"
+          Writers:
+              Type: Signature
+              Rule: "OR('anganwadiMSP.member')"
+          Admins:
+              Type: Signature
+              Rule: "OR('anganwadiMSP.admin')"
+          Endorsement:
+              Type: Signature
+              Rule: "OR('anganwadiMSP.member')"
+
+      AnchorPeers:
+          - Host: peer0.anganwadi.example.com
+            Port: 7061
+
+          - Host: peer1.anganwadi.example.com
+            Port: 7062
+
+    - &auditors
+      Name: auditorsMSP
+      ID: auditorsMSP
+      MSPDir: crypto-config/peerOrganizations/auditors.example.com/msp
+
+      Policies:
+          Readers:
+              Type: Signature
+              Rule: "OR('auditorsMSP.member')"
+          Writers:
+              Type: Signature
+              Rule: "OR('auditorsMSP.member')"
+          Admins:
+              Type: Signature
+              Rule: "OR('auditorsMSP.admin')"
+          Endorsement:
+              Type: Signature
+              Rule: "OR('auditorsMSP.member')"
+
+      AnchorPeers:
+          - Host: peer0.auditors.example.com
+            Port: 7081
+
+          - Host: peer1.auditors.example.com
+            Port: 7082
+
+    - &itadmins
+      Name: itadminsMSP
+      ID: itadminsMSP
+      MSPDir: crypto-config/peerOrganizations/itadmins.example.com/msp
+
+      Policies:
+          Readers:
+              Type: Signature
+              Rule: "OR('itadminsMSP.member')"
+          Writers:
+              Type: Signature
+              Rule: "OR('itadminsMSP.member')"
+          Admins:
+              Type: Signature
+              Rule: "OR('itadminsMSP.admin')"
+          Endorsement:
+              Type: Signature
+              Rule: "OR('itadminsMSP.member')"
+
+      AnchorPeers:
+          - Host: peer0.itadmins.example.com
+            Port: 7101
+
+          - Host: peer1.itadmins.example.com
+            Port: 7102
+
+################################################################################
+#   SECTION: Application
+################################################################################
+Application: &ApplicationDefaults
+    Organizations:
+    # Policies defines the set of policies at this level of the config tree
+    # For Application policies, their canonical path is
+    #   /Channel/Application/<PolicyName>
+    Policies:
+        Readers:
+            Type: ImplicitMeta
+            Rule: "ANY Readers"
+        Writers:
+            Type: ImplicitMeta
+            Rule: "ANY Writers"
+        Admins:
+            Type: ImplicitMeta
+            Rule: "MAJORITY Admins"
+        Endorsement:
+            Type: ImplicitMeta
+            Rule: "MAJORITY Endorsement"
+    Capabilities:
+        <<: *ApplicationCapabilities
+
+################################################################################
+#   SECTION: Orderer
+################################################################################
+Orderer: &OrderergroupDefaults
+    OrdererType: etcdraft
+    Addresses:
+        - orderer0.orderergroup.orderer.example.com:7030
+        - orderer1.orderergroup.orderer.example.com:7031
+        - orderer2.orderergroup.orderer.example.com:7032
+    EtcdRaft:
+        Consenters:
+            - Host: orderer0.orderergroup.orderer.example.com
+              Port: 7030
+              ClientTLSCert: crypto-config/peerOrganizations/orderer.example.com/peers/orderer0.orderergroup.orderer.example.com/tls/server.crt
+              ServerTLSCert: crypto-config/peerOrganizations/orderer.example.com/peers/orderer0.orderergroup.orderer.example.com/tls/server.crt
+
+            - Host: orderer1.orderergroup.orderer.example.com
+              Port: 7031
+              ClientTLSCert: crypto-config/peerOrganizations/orderer.example.com/peers/orderer1.orderergroup.orderer.example.com/tls/server.crt
+              ServerTLSCert: crypto-config/peerOrganizations/orderer.example.com/peers/orderer1.orderergroup.orderer.example.com/tls/server.crt
+
+            - Host: orderer2.orderergroup.orderer.example.com
+              Port: 7032
+              ClientTLSCert: crypto-config/peerOrganizations/orderer.example.com/peers/orderer2.orderergroup.orderer.example.com/tls/server.crt
+              ServerTLSCert: crypto-config/peerOrganizations/orderer.example.com/peers/orderer2.orderergroup.orderer.example.com/tls/server.crt
+
+    BatchTimeout: 2s
+    BatchSize:
+        MaxMessageCount: 10
+        AbsoluteMaxBytes: 99 MB
+        PreferredMaxBytes: 512 KB
+    Organizations:
+    # Policies defines the set of policies at this level of the config tree
+    # For Orderer policies, their canonical path is
+    #   /Channel/Orderer/<PolicyName>
+    Policies:
+        Readers:
+            Type: ImplicitMeta
+            Rule: "ANY Readers"
+        Writers:
+            Type: ImplicitMeta
+            Rule: "ANY Writers"
+        Admins:
+            Type: ImplicitMeta
+            Rule: "MAJORITY Admins"
+        # BlockValidation specifies what signatures must be included in the block
+        # from the orderer for the peer to validate it.
+        BlockValidation:
+            Type: ImplicitMeta
+            Rule: "ANY Writers"
+    Capabilities:
+        <<: *OrdererCapabilities
+
+################################################################################
+#   Profile
+################################################################################
+# https://github:com/hyperledger/fabric/blob/master/sampleconfig/configtx.yaml
+
+Profiles:
+    # Profile used to create Genesis block for group orderergroup #
+    OrderergroupGenesis:
+        <<: *ChannelDefaults
+        Orderer:
+            <<: *OrderergroupDefaults
+            Organizations:
+                - *OrdererOrg
+            Capabilities:
+                <<: *OrdererCapabilities
+        Consortiums:
+            SampleConsortium:
+                Organizations:
+                    - *OrdererOrg
+                    - *nrc
+                    - *anganwadi
+                    - *auditors
+                    - *itadmins
+
+    # Profile used to create channeltx for mychannel #
+    Mychannel:
+        <<: *ChannelDefaults
+        Orderer:
+            <<: *OrderergroupDefaults
+            Organizations:
+                - *OrdererOrg
+            Capabilities:
+                <<: *ApplicationCapabilities
+        Consortium: SampleConsortium
+        Consortiums:
+            SampleConsortium:
+                Organizations:
+                    - *nrc
+                    - *anganwadi
+                    - *auditors
+                    - *itadmins
+        Application:
+            <<: *ApplicationDefaults
+            Organizations:
+                - *nrc
+                - *anganwadi
+                - *auditors
+                - *itadmins

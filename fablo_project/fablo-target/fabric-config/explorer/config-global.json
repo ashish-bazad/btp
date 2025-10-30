@@ -1,0 +1,21 @@
+{
+  "network-configs": {
+    "network-nrc": {
+      "name": "Network of nrc",
+      "profile": "/opt/explorer/app/platform/fabric/connection-profile/connection-profile-nrc.json"
+    },
+    "network-anganwadi": {
+      "name": "Network of anganwadi",
+      "profile": "/opt/explorer/app/platform/fabric/connection-profile/connection-profile-anganwadi.json"
+    },
+    "network-auditors": {
+      "name": "Network of auditors",
+      "profile": "/opt/explorer/app/platform/fabric/connection-profile/connection-profile-auditors.json"
+    },
+    "network-itadmins": {
+      "name": "Network of itadmins",
+      "profile": "/opt/explorer/app/platform/fabric/connection-profile/connection-profile-itadmins.json"
+    }
+  },
+  "license": "Apache-2.0"
+}
